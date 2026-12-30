@@ -3,6 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleExecutable</key><string>Swipewheel</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundleIdentifier</key><string>io.github.saba-burduli.swipewheel</string>
 	<key>CFBundleName</key><string>Swipewheel</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
