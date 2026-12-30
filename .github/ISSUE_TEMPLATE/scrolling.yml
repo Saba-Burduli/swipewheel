@@ -1,0 +1,47 @@
+name: Scrolling report
+description: Scrolling feels wrong, or does not work on your setup
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What happens?
+      options:
+        - Too weak, the page springs back
+        - Too strong, it glides too far
+        - One roll skips a page
+        - Nothing changes when I scroll
+        - It works well, I am reporting my setup
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: iPhone app
+      placeholder: TikTok, Settings, Safari…
+    validations:
+      required: true
+  - type: input
+    id: mouse
+    attributes:
+      label: Mouse
+      placeholder: Logitech MX Master 3S
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Mac, macOS and iOS versions
+      placeholder: MacBook Pro M3, macOS 26.5, iOS 26.5
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Other mouse tools running
+      placeholder: Mos, LinearMouse, Mac Mouse Fix, none
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The status shown in the Swipewheel menu, your Swipe Strength, and how many notches you rolled. Please leave out anything private from your iPhone screen.
