@@ -1,6 +1,20 @@
+<div align="center">
+
+<img src="Resources/icon.png" width="128" height="128" alt="Swipewheel app icon">
+
 # Swipewheel
 
 **Makes a normal mouse wheel feel like a touchpad in iPhone Mirroring.**
+
+[![CI](https://github.com/Saba-Burduli/swipewheel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Saba-Burduli/swipewheel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2A2FC9)](LICENSE)
+[![macOS 15+](https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white)](#install)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](Package.swift)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1FB6E8)](#contributing)
+
+[Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Known limits](#known-limits) · [Contributing](#contributing)
+
+</div>
 
 On a Mac, iPhone Mirroring scrolls beautifully with a touchpad and badly with a mouse wheel. Feeds like TikTok and Reels lag behind your hand, stop halfway, or spring back to the video you just left. Swipewheel is a small menu bar app that fixes this. It turns wheel notches into the same kind of swipe your fingers make.
 
@@ -96,7 +110,7 @@ The interesting part is [`SwipeEngine.swift`](Sources/SwipewheelCore/SwipeEngine
 
 ## Contributing
 
-Reports from other mice, Macs and iOS versions are the most useful thing right now. Please include your macOS and iOS versions, your mouse, the iPhone app you scrolled in, and whether it was too weak, too strong or skipped a page.
+Reports from other mice, Macs and iOS versions are the most useful thing right now. [Open a report](https://github.com/Saba-Burduli/swipewheel/issues/new?template=scrolling.yml) and the form asks for what is needed. Pull requests are welcome too.
 
 To work on the code:
 
@@ -105,7 +119,7 @@ swift test    # engine tests
 ./build.sh    # builds build/Swipewheel.app
 ```
 
-Quit the installed copy before you run your own build.
+Quit the installed copy before you run your own build. Every pull request is built and tested automatically on macOS 15 and 26. Those checks cannot feel a scroll, so please say how you tried your change on a real iPhone.
 
 ## Credits
 
