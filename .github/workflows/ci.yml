@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test and build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the swipe engine
+        run: swift test
+      - name: Build the app
+        run: ./build.sh
+      - name: Check the app bundle
+        run: |
+          plutil -lint build/Swipewheel.app/Contents/Info.plist
+          codesign --verify --strict build/Swipewheel.app
+          test -s build/Swipewheel.app/Contents/Resources/AppIcon.icns
