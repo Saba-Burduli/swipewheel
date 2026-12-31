@@ -14,6 +14,7 @@ Menu bar app that turns mouse wheel notches into touchpad-like swipes inside iPh
 - Gaps inside one wheel roll reach 200 ms, so waiting for the roll to end is too slow. Lift early and ignore the leftovers.
 - Timers on the main thread bunch frames together. Keep playback on the real-time thread.
 - Events go to the window under the cursor. Never send one after the cursor leaves.
+- Every ad-hoc build has a new signature, so macOS refuses it while its old Accessibility entry still looks on. After installing, run `tccutil reset Accessibility io.github.saba-burduli.swipewheel`, reopen the app and turn the switch on. The app's menu shows the real status.
 
 ## Rules
 - Do not copy code from Mos (CC BY-NC) or Mac Mouse Fix (custom license). Facts and ideas are fine, with credit.
