@@ -43,7 +43,21 @@ You need:
 
 - macOS 15 or later, with iPhone Mirroring set up
 - A Mac with a built-in trackpad, or a connected Magic Trackpad ([why?](#how-it-works))
-- Xcode or its command line tools (`xcode-select --install`)
+
+### Download
+
+1. Download [**Swipewheel.dmg**](https://github.com/Saba-Burduli/swipewheel/releases/latest/download/Swipewheel.dmg), open it and drag Swipewheel onto Applications.
+2. Open Swipewheel. macOS says it could not check the app, because it is [not notarized by Apple](#known-limits). Click **Done**.
+3. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**. You only do this once per version.
+4. macOS asks for **Accessibility** access, which Swipewheel needs to replace wheel events. Turn it on in System Settings → Privacy & Security → Accessibility.
+
+The mouse icon in the menu bar fills in when iPhone Mirroring is running.
+
+If you would rather not open an app Apple has not checked, build it yourself. The code is short enough to read first.
+
+### Build from source
+
+This needs Xcode or its command line tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Saba-Burduli/swipewheel.git
@@ -52,11 +66,9 @@ cd swipewheel
 open /Applications/Swipewheel.app
 ```
 
-macOS then asks for **Accessibility** access. Swipewheel needs it to replace wheel events. Turn it on in System Settings → Privacy & Security → Accessibility, and the mouse icon in the menu bar fills in when iPhone Mirroring is running.
+Then turn on Accessibility access as in step 4.
 
-There is no ready-made download yet, because the app is not notarized by Apple.
-
-> **After rebuilding:** macOS treats each build as a new app. If scrolling stops working after an update, remove Swipewheel from the Accessibility list and add it again. To avoid this, sign with your own certificate: `SIGN_IDENTITY="Apple Development: …" ./build.sh --install`.
+> **After an update:** macOS treats each version as a new app. If scrolling stops working, remove Swipewheel from the Accessibility list and add it again. If you build it yourself, you can avoid this by signing with your own certificate: `SIGN_IDENTITY="Apple Development: …" ./build.sh --install`.
 
 ## Use
 
@@ -106,7 +118,8 @@ The interesting part is [`SwipeEngine.swift`](Sources/SwipewheelCore/SwipeEngine
 - A roll longer than about 600 ms can count as two swipes.
 - In long lists a single notch may glide further than you expect. Lower **Swipe Strength** if so. Lists have had less testing than video feeds.
 - The trackpad identity relies on an undocumented event field, so a macOS update could break it. If that happens, please open an issue.
-- Developed on macOS 26.5. Other versions have not been tested yet.
+- Developed on macOS 26.5 with Apple silicon. The download also contains an Intel version, but neither Intel Macs nor other macOS versions have been tested yet.
+- The download is not notarized, which takes a paid Apple Developer account. That is why macOS warns you the first time.
 
 ## Contributing
 

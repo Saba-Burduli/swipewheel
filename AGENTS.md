@@ -5,6 +5,7 @@ Menu bar app that turns mouse wheel notches into touchpad-like swipes inside iPh
 - `Sources/SwipewheelCore`: the pure engine, no events or clocks. All tuning lives in `SwipeEngine.Config`.
 - `Sources/Swipewheel`: event tap (`WheelController`), real-time playback (`SwipePlayer`), event building (`Trackpad`), menu (`main`).
 - Checks: `swift test`, then `./build.sh`. Feel can only be judged by hand on a real iPhone.
+- Release: raise both versions in `Resources/Info.plist`, run `scripts/make-dmg.sh`, and attach `build/Swipewheel.dmg` to a GitHub release. The README links to that exact file name.
 
 ## Facts that took effort to find
 - iPhone Mirroring (`com.apple.ScreenContinuity`) only follows phased scroll events whose sender (field 87) is a trackpad's registry ID. The built-in trackpad's own ID works.
